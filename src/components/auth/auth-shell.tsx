@@ -12,7 +12,7 @@ export const authFieldLabel =
   "font-display text-[11px] font-bold tracking-[0.16em] text-forest uppercase dark:text-brand";
 
 export const authFieldInput =
-  "h-12 w-full rounded-none border-2 border-forest/25 bg-white px-4 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-forest dark:border-white/20 dark:bg-transparent dark:focus:border-brand";
+  "h-12 w-full rounded-none border-2 border-forest/25 bg-white px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-forest dark:border-white/20 dark:bg-transparent dark:focus:border-brand";
 
 export const authSubmitButton = "h-12 w-full rounded-none disabled:opacity-70";
 

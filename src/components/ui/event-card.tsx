@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import { cn } from "cn";
-import type { SampleEvent } from "@/lib/sample-events";
 import { buttonStyles } from "@/lib/ui";
+import type { Event } from "@/lib/events";
 
 /**
  * Event card used in the Recent Events grid: photo, category chip, meta rows
@@ -11,7 +12,7 @@ export default function EventCard({
   event,
   className,
 }: {
-  event: SampleEvent;
+  event: Event;
   className?: string;
 }) {
   return (
@@ -66,12 +67,12 @@ export default function EventCard({
           </li>
         </ul>
 
-        <a
-          href="/events"
+        <Link
+          href={`/pages/event-details/${event._id}`}
           className={cn(buttonStyles("outline"), "mt-5 w-full self-start py-2.5 text-xs")}
         >
           View Details
-        </a>
+        </Link>
       </div>
     </article>
   );

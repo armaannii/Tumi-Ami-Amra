@@ -47,7 +47,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           position="bottom-right"
           toastOptions={{
             className:
-              "font-display text-sm font-semibold rounded-none border-2 border-forest bg-white px-4 py-3 text-forest shadow-[6px_6px_0_0_var(--brand)] dark:border-brand dark:bg-forest dark:text-brand",
+              "font-display text-sm font-semibold border-2 border-forest bg-white px-4 py-3 text-forest shadow-[6px_6px_0_0_var(--brand)] dark:border-brand dark:bg-forest dark:text-brand",
+            style: { borderRadius: 0 },
           }}
         />
       </body>

@@ -25,6 +25,12 @@ import AuthShell, {
 } from "@/components/auth/auth-shell";
 import { buttonStyles } from "@/lib/ui";
 
+
+const validateEmail = (value: string) =>
+  /^[A-Z0-9.\_%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)
+    ? null
+    : "Enter a valid email address";
+
 export default function LogInPage() {
   const [isLoading, setIsLoading] = useState(false);
 
@@ -62,6 +68,10 @@ export default function LogInPage() {
     }
   };
 
+  /** Sends a password-reset link for the given email (better-auth hides
+   *  whether the account exists, so the response is always the same). */
+
+
   const handleGoogleSignIn = async () => {
     await authClient.signIn.social({
       provider: "google",
@@ -74,11 +84,12 @@ export default function LogInPage() {
     });
   };
 
+  /* ---------- Log in ---------- */
   return (
     <AuthShell
       eyebrow="Welcome back"
       title="Log in to your account"
-      subtitle="Sign in to register for events, track your volunteer hours and manage the events you organise."
+      subtitle="Log in to continue — find events near you and pick up where you left off."
       backLabel="Back to home"
     >
       <Form className="flex flex-col gap-4" onSubmit={onSubmit}>
@@ -88,15 +99,7 @@ export default function LogInPage() {
           name="email"
           type="email"
           autoComplete="email"
-          validate={(value) => {
-            if (
-              !/^[A-Z0-9.\_%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)
-            ) {
-              return "Enter a valid email address";
-            }
-
-            return null;
-          }}
+          validate={validateEmail}
         >
           <Label className={authFieldLabel}>Email</Label>
 
@@ -113,7 +116,7 @@ export default function LogInPage() {
           isRequired
           name="password"
           type="password"
-          autoComplete="current-password"
+        // autoComplete="current-password"
         >
           <Label className={authFieldLabel}>Password</Label>
 
@@ -124,6 +127,18 @@ export default function LogInPage() {
 
           <FieldError />
         </TextField>
+
+        {/* Forgot password */}
+        <div className="-mt-1 text-right">
+          <Link href={""}>
+            <button
+              type="button"
+              className="font-display text-[11px] font-semibold tracking-[0.12em] text-forest uppercase underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand dark:text-brand dark:hover:text-white"
+            >
+              Forgot password?
+            </button>
+          </Link>
+        </div>
 
         {/* Log in Button */}
         <Button

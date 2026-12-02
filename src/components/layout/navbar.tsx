@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, LogOut, Menu, X } from "lucide-react";
+import { ChevronDown, LogOut, Menu, UserRound, X } from "lucide-react";
 import { cn } from "cn";
 import ThemeToggle from "./theme-toggle";
 import { signOut, useSession } from "@/lib/auth-client";
@@ -14,13 +14,13 @@ import { useRouter } from "next/navigation";
 const navLinks = [
   { label: "Home", href: "/#hero" },
   { label: "How It Works", href: "/#how-it-works" },
-  { label: "Events", href: "/#recent-events" },
+  { label: "Upcomming Events", href: "/#recent-events" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Contact", href: "/#newsletter" },
 ];
 
 const userMenu = [
-  { label: "Create Event", href: "/create-event" },
+  { label: "Create Event", href: "/pages/create-event" },
   { label: "Manage Events", href: "/manage-events" },
   { label: "Joined Events", href: "/joined-events" },
 ];
@@ -110,13 +110,16 @@ export default function Navbar() {
                     {session.user.name}
                   </span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={session.user.image || " "}
-                    alt={session.user.name}
-                    width={34}
-                    height={34}
-                    className="size-8.5 rounded-full object-cover"
-                  />
+                  {
+                    session.user.image ? 
+                    <img
+                      src={session.user.image}
+                      alt={session.user.name}
+                      width={34}
+                      height={34}
+                      className="size-8.5 rounded-full object-cover"
+                    /> : <UserRound className="text-black dark:text-white"/>
+                  }
                   <ChevronDown
                     className={cn(
                       "size-4 text-forest transition-transform dark:text-brand",

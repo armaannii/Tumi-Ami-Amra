@@ -7,6 +7,7 @@ import Gallery from "@/components/sections/gallery";
 import Testimonials from "@/components/sections/testimonials";
 import CtaBanner from "@/components/sections/cta-banner";
 import Newsletter from "@/components/sections/newsletter";
+import { Suspense } from "react";
 
 export default function Home() {
   return (
@@ -15,7 +16,9 @@ export default function Home() {
       <Stats />
       <HowItWorks />
       <Features />
-      <RecentEvents />
+      <Suspense>
+        <RecentEvents />
+      </Suspense>
       <Gallery />
       <Testimonials />
       <CtaBanner />

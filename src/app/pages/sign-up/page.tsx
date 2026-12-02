@@ -51,12 +51,13 @@ export default function SignUpPage() {
         formData.entries()
       ) as Record<string, string>;
 
-      const { error } = await signUp.email({
+      const { data: resData, error } = await signUp.email({
         name: data.name,
         email: data.email,
         password: data.password,
         callbackURL: "/",
       });
+      console.log("After sign up", resData);
 
       if (error) {
         toast.error(error.message || "Account could not be created");
@@ -152,14 +153,18 @@ export default function SignUpPage() {
           name="password"
           type="password"
           autoComplete="new-password"
-          minLength={8}
+          minLength={6}
           validate={(value) => {
-            if (value.length < 8) {
-              return "Password must be at least 8 characters.";
+            if (value.length < 6) {
+              return "Password must be at least 6 characters.";
             }
 
             if (!/[A-Z]/.test(value)) {
               return "at least one uppercase letter";
+            }
+
+            if (!/[a-z]/.test(value)) {
+              return "at least one lowercase letter";
             }
 
             if (!/[0-9]/.test(value)) {
@@ -177,7 +182,7 @@ export default function SignUpPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
           <Description className="text-xs text-muted-foreground">
-            At least 8 characters, 1 uppercase letter, and 1 number
+            At least 6 characters, 1 uppercase letter, 1 lowercase letter, and 1 number
           </Description>
           <FieldError />
         </TextField>
