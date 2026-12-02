@@ -19,6 +19,10 @@ import {
   SelectTrigger,
   SelectValue,
   TextField,
+  Description,
+  TimeField,
+  type TimeValue,
+  FieldError,
 } from "@heroui/react";
 import {
   AlertCircle,
@@ -36,13 +40,13 @@ import { useSession } from "@/lib/auth-client";
 import {
   authFieldInput,
   authFieldLabel,
+  authOption,
   authSubmitButton,
 } from "@/components/auth/auth-shell";
 import { buttonStyles } from "@/lib/ui";
 
 /* ---------- Event type dropdown (plus a manual "Other" option) ---------- */
 const EVENT_TYPES = [
-  { id: "default", label: "Select event type" },
   { id: "cleanup", label: "Cleanup" },
   { id: "plantation", label: "Plantation" },
   { id: "donation", label: "Donation" },
@@ -51,6 +55,7 @@ const EVENT_TYPES = [
   { id: "blood-donation", label: "Blood Donation" },
   { id: "education", label: "Education" },
   { id: "community", label: "Community" },
+  { id: "custom", label: "Other" },
 ];
 
 /* ---------- Date helpers: only strictly future dates are allowed ---------- */
@@ -71,6 +76,12 @@ const isValidHttpUrl = (value: string) => {
   }
 };
 
+/** TimeField values are Time objects — send plain 24h HH:mm strings. */
+const formatTime = (value: TimeValue | null) =>
+  value
+    ? `${String(value.hour).padStart(2, "0")}:${String(value.minute).padStart(2, "0")}`
+    : "";
+
 type FieldName =
   | "title"
   | "description"
@@ -78,7 +89,9 @@ type FieldName =
   | "customType"
   | "image"
   | "location"
-  | "eventDate";
+  | "startTime"
+  | "endTime"
+  | "date";
 
 type Errors = Partial<Record<FieldName, string>>;
 
@@ -139,6 +152,8 @@ export default function CreateEventPage() {
   const [image, setImage] = useState("");
   const [location, setLocation] = useState("");
   const [eventDate, setEventDate] = useState("");
+  const [startTime, setStartTime] = useState<TimeValue | null>(null);
+  const [endTime, setEndTime] = useState<TimeValue | null>(null);
 
   const [errors, setErrors] = useState<Errors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -159,6 +174,10 @@ export default function CreateEventPage() {
       year: "numeric",
     });
   }, [eventDate]);
+
+  const timeRangeLabel = [formatTime(startTime), formatTime(endTime)]
+    .filter(Boolean)
+    .join(" – ");
 
   const clearError = (name: FieldName) =>
     setErrors((prev) => (prev[name] ? { ...prev, [name]: undefined } : prev));
@@ -184,9 +203,9 @@ export default function CreateEventPage() {
       next.image = "Enter a valid URL starting with http:// or https://.";
     if (location.trim().length < 3)
       next.location = "Where is the event happening?";
-    if (!eventDate) next.eventDate = "Pick the event date.";
+    if (!eventDate) next.date = "Pick the event date.";
     else if (eventDate <= TODAY)
-      next.eventDate = "The event date must be in the future.";
+      next.date = "The event date must be in the future.";
 
     return next;
   };
@@ -204,17 +223,6 @@ export default function CreateEventPage() {
 
     setIsSubmitting(true);
 
-    // const request = {
-    //   title: title.trim(),
-    //   description: description.trim(),
-    //   eventType: categoryLabel,
-    //   image: image.trim(),
-    //   location: location.trim(),
-    //   eventDate,
-    //   createdBy: session?.user.email,
-    //   createdAt: new Date().toISOString(),
-    // };
-
     const formData = new FormData(e.currentTarget);
 
     const newEventInfo = {
@@ -222,7 +230,7 @@ export default function CreateEventPage() {
       createdBy: session?.user.email,
       createdAt: new Date().toISOString(),
     };
-    console.log('form data', newEventInfo);
+    console.log("event info", newEventInfo);
 
     try {
       const response = await fetch(
@@ -334,7 +342,7 @@ export default function CreateEventPage() {
           className="flex flex-col gap-4 border-2 border-forest bg-white p-5 shadow-[8px_8px_0_0_var(--brand)] sm:p-7 lg:col-span-3 dark:border-brand dark:bg-card"
         >
           {/* Title */}
-          <TextField name="title">
+          <TextField name="title" isRequired>
             <Label className={authFieldLabel}>Event Title</Label>
 
             <Input
@@ -358,6 +366,7 @@ export default function CreateEventPage() {
               </Label>
 
               <Select
+                name="category"
                 selectedKey={typeKey || null}
                 onSelectionChange={(key) => {
                   setTypeKey(String(key));
@@ -374,10 +383,7 @@ export default function CreateEventPage() {
                     errors.typeKey && "border-red-500 dark:border-red-400 ",
                   )}
                 >
-                  {/* Plain conditional utility (not an attribute variant): the
-                      arbitrary-variant build came out as an invalid empty
-                      `:is()` selector that browsers discard, which is why the
-                      placeholder stayed invisible. */}
+
                   <SelectValue
                     className={cn(!typeKey && "text-muted-foreground")}
                   />
@@ -390,7 +396,7 @@ export default function CreateEventPage() {
                       <ListBoxItem
                         key={type.id}
                         id={type.id}
-                        className="cursor-pointer px-4 py-2.5 text-sm font-medium outline-none transition-colors data-[focused]:bg-brand/30 data-[selected]:font-bold data-[selected]:text-forest dark:data-[focused]:bg-brand/15 dark:data-[selected]:text-brand"
+                        className={authOption}
                       >
                         {type.label}
                       </ListBoxItem>
@@ -404,7 +410,7 @@ export default function CreateEventPage() {
 
             {/* Date: min is tomorrow (picker + native guard), plus a hard
                 future-date check inside validate() */}
-            <TextField name="eventDate">
+            <TextField name="date">
               <Label className={authFieldLabel}>Event Date</Label>
 
               <Input
@@ -413,13 +419,68 @@ export default function CreateEventPage() {
                 min={TOMORROW}
                 onChange={(e) => {
                   setEventDate(e.target.value);
-                  clearError("eventDate");
+                  clearError("date");
                 }}
-                className={fieldCls("eventDate")}
+                className={fieldCls("date")}
               />
 
-              <FieldMessage message={errors.eventDate} />
+              <FieldMessage message={errors.date} />
             </TextField>
+
+            {/* time */}
+            <div className="flex gap-4">
+              <TimeField
+                className="w-[256px]"
+                name="startTime"
+                value={startTime}
+                onChange={setStartTime}
+              >
+                <Label className={authFieldLabel}> Start time </Label>
+                <TimeField.Group className={fieldCls("startTime")}>
+                  <TimeField.Input >{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
+                </TimeField.Group>
+              </TimeField>
+              <TimeField
+                className="w-[256px]"
+                name="endTime"
+                value={endTime}
+                onChange={setEndTime}
+              >
+                <Label className={authFieldLabel}> End time </Label>
+                <TimeField.Group className={fieldCls("endTime")}>
+                  <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
+                </TimeField.Group>
+              </TimeField>
+            </div>
+
+            {/* status */}
+            <div>
+              <Select isRequired className="w-full" name="status" placeholder="Select one">
+                <Label className={cn(authFieldLabel, "mb-1.5 block")}>Status</Label>
+                <Select.Trigger
+                  className={cn(
+                    authFieldInput,
+                    "cursor-pointer justify-between text-left",
+                    errors.typeKey && "border-red-500 dark:border-red-400 ",
+                  )}>
+                  <Select.Value />
+                  <Select.Indicator />
+                </Select.Trigger>
+                <Select.Popover className="z-50 w-[var(--trigger-width)] border-2 border-forest bg-white shadow-[6px_6px_0_0_var(--brand)] dark:border-brand dark:bg-card" >
+                  <ListBox>
+                    <ListBox.Item className={authOption}>
+                      Upcomming
+                      <ListBox.ItemIndicator />
+                    </ListBox.Item>
+                    <ListBox.Item className={authOption}>
+                      Open
+                      <ListBox.ItemIndicator />
+                    </ListBox.Item>
+                  </ListBox>
+                </Select.Popover>
+                <FieldError />
+              </Select>
+            </div>
           </div>
 
           {/* Manual event type, shown when "Other" is picked */}
@@ -581,7 +642,10 @@ export default function CreateEventPage() {
                 <ul className="mt-3.5 space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-center gap-2">
                     <CalendarDays className="size-4 shrink-0 text-brand" />
-                    <span>{dateLabel || "Event date"}</span>
+                    <span>
+                      {dateLabel || "Event date"}
+                      {timeRangeLabel && ` · ${timeRangeLabel}`}
+                    </span>
                   </li>
                   <li className="flex items-center gap-2">
                     <MapPin className="size-4 shrink-0 text-brand" />

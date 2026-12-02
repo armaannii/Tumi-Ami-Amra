@@ -7,7 +7,7 @@ import { buttonStyles } from "@/lib/ui";
 
 /** Latest-events grid: six sample event cards in a 3-column layout. */
 export default async function RecentEvents() {
-  const response = await fetch(process.env.SERVER_EVENT_INFO_URL as string);
+  const response = await fetch(process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL as string);
     if (!response.ok) {
         throw new Error(`Could not load events (${response.status})`);
     }

@@ -14,6 +14,8 @@ export const authFieldLabel =
 export const authFieldInput =
   "h-12 w-full rounded-none border-2 border-forest/25 bg-white px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-forest dark:border-white/20 dark:bg-transparent dark:focus:border-brand";
 
+export const authOption = "cursor-pointer px-4 py-2.5 text-sm font-medium outline-none transition-colors data-[focused]:bg-brand/30 data-[selected]:font-bold data-[selected]:text-forest dark:data-[focused]:bg-brand/15 dark:data-[selected]:text-brand";
+
 export const authSubmitButton = "h-12 w-full rounded-none disabled:opacity-70";
 
 export const authSocialButton = "h-12 w-full rounded-none";

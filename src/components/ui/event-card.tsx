@@ -54,7 +54,7 @@ export default function EventCard({
           <li className="flex items-center gap-2">
             <CalendarDays className="size-4 shrink-0 text-brand" />
             <span>
-              {event.date} · {event.time}
+              {event.date} | {`${event.startTime?.slice(0, 5) ?? "00:00"} - ${event.endTime?.slice(0, 5) ?? "00:00"}`}
             </span>
           </li>
           <li className="flex items-center gap-2">

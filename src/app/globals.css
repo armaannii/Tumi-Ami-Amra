@@ -5,6 +5,18 @@
 
 @plugin "daisyui";
 
+/* HeroUI assumes --muted is a muted *text* colour, but this palette uses it
+   as a light surface. Point HeroUI's text tokens at the readable foreground so
+   descriptions and empty-field placeholders stay visible. */
+:root,
+.dark {
+  --field-placeholder: var(--muted-foreground);
+}
+
+.description {
+  color: var(--muted-foreground);
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------

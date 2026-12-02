@@ -33,13 +33,14 @@ export default function EventDetailPage({ params }: Props) {
 async function EventDetails({ params }: Props) {
     const { eventId } = await params;
     //   const event = await getEventById(eventId);
-    const response = await fetch(`${process.env.SERVER_EVENT_INFO_URL}/${eventId}`);
+    const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL}/${eventId}`);
     if (!response.ok) {
         throw new Error(`Could not load events (${response.status})`);
     }
-    const allRes = await fetch(process.env.SERVER_EVENT_INFO_URL as string);
-    const allEvents = await allRes.json();
     const event = await response.json();
+    
+    const allResponse = await fetch(process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL as string);
+    const allEvents = await allResponse.json();
     // console.log("first", event)
 
     if (!event) notFound();
