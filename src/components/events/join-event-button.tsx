@@ -59,7 +59,7 @@ export default function JoinEventButton({
         }
       );
 
-      console.log('response', response);
+      // console.log('response', response);
 
       if (response.status === 401) {
         toast.error("Log in to join this event.");

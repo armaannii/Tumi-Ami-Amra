@@ -5,16 +5,16 @@ import Reveal from "@/components/ui/reveal";
 import EventCard from "@/components/ui/event-card";
 import { buttonStyles } from "@/lib/ui";
 import type { Event } from "@/lib/type";
-import { getJoinCounts } from "@/lib/joins";
 
 /** Latest-events grid: six sample event cards in a 3-column layout. */
 export default async function RecentEvents() {
   const response = await fetch(process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL as string);
-    if (!response.ok) {
-        throw new Error(`Could not load events (${response.status})`);
-    }
-    const eventInfo: Event[] = await response.json();
-    const joinsCount = await getJoinCounts(eventInfo.map((event) => event._id));
+  if (!response.ok) {
+    throw new Error(`Could not load events (${response.status})`);
+  }
+  const eventInfo: Event[] = await response.json();
+  const sortedEvents = eventInfo.sort( (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime() );
+  const events = sortedEvents.filter((event) => new Date(event.date).getTime() >= Date.now());
 
   return (
     <section id="recent-events" className="py-20 lg:py-28">
@@ -28,15 +28,15 @@ export default async function RecentEvents() {
         </Reveal>
 
         <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {eventInfo.map((event, i) => (
+          {events.map((event, i) => (
             <Reveal key={event._id} delay={(i % 3) * 110}>
-              <EventCard event={event} joinsCount={joinsCount[event._id] ?? 0} />
+              <EventCard event={event} />
             </Reveal>
           ))}
         </div>
 
         <Reveal className="mt-12 text-center">
-          <Link href="/events" className={buttonStyles("primary")}>
+          <Link href="/pages/all-events" className={buttonStyles("primary")}>
             View All Events
             <ArrowRight className="size-4" />
           </Link>

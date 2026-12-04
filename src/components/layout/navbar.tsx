@@ -15,6 +15,7 @@ const navLinks = [
   { label: "Home", href: "/#hero" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Upcomming Events", href: "/#recent-events" },
+  { label: "All Events", href: "/pages/all-events" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Contact", href: "/#newsletter" },
 ];

@@ -3,12 +3,9 @@ import Link from "next/link";
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import { cn } from "cn";
 import { buttonStyles } from "@/lib/ui";
-import { isOpenStatus, type Event } from "@/lib/type";
+import { type Event } from "@/lib/type";
 
-/**
- * Event card used in the Recent Events grid: photo, category chip, meta rows
- * and a shared-style "View Details" button.
- */
+
 export default function EventCard({
   event,
   className,
@@ -16,7 +13,6 @@ export default function EventCard({
 }: {
   event: Event;
   className?: string;
-  joinsCount?: number;
   actions?: ReactNode;
 }) {
   return (
@@ -40,12 +36,12 @@ export default function EventCard({
         <span
           className={cn(
             "absolute top-3 right-3 px-2.5 py-1 font-display text-[11px] font-bold tracking-wider uppercase",
-            isOpenStatus(event.status)
-              ? "bg-forest text-brand dark:bg-night dark:text-brand"
-              : "bg-white/95 text-forest",
+            // isOpenStatus(event.status) ? 
+              "bg-forest text-brand dark:bg-night dark:text-brand"
+              // : "bg-white/95 text-forest",
           )}
         >
-          {isOpenStatus(event.status) ? "Open" : "Upcoming"}
+          {event.status}
         </span>
       </div>
 
