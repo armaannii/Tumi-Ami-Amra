@@ -4,6 +4,7 @@ import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
+import { Suspense } from "react";
 
 const rubik = Rubik({
   variable: "--font-rubik",
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${rubik.variable} ${dmSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        {/* <script dangerouslySetInnerHTML={{ __html: themeInit }} /> */}
+        
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

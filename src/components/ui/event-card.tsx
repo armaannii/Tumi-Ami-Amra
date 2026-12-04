@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import { cn } from "cn";
 import { buttonStyles } from "@/lib/ui";
-import type { Event } from "@/lib/events";
+import { isOpenStatus, type Event } from "@/lib/type";
 
 /**
  * Event card used in the Recent Events grid: photo, category chip, meta rows
@@ -11,9 +12,12 @@ import type { Event } from "@/lib/events";
 export default function EventCard({
   event,
   className,
+  actions,
 }: {
   event: Event;
   className?: string;
+  joinsCount?: number;
+  actions?: ReactNode;
 }) {
   return (
     <article
@@ -36,12 +40,12 @@ export default function EventCard({
         <span
           className={cn(
             "absolute top-3 right-3 px-2.5 py-1 font-display text-[11px] font-bold tracking-wider uppercase",
-            event.status === "open"
+            isOpenStatus(event.status)
               ? "bg-forest text-brand dark:bg-night dark:text-brand"
               : "bg-white/95 text-forest",
           )}
         >
-          {event.status === "open" ? "Open" : "Upcoming"}
+          {isOpenStatus(event.status) ? "Open" : "Upcoming"}
         </span>
       </div>
 
@@ -63,7 +67,7 @@ export default function EventCard({
           </li>
           <li className="flex items-center gap-2">
             <Users className="size-4 shrink-0 text-brand" />
-            <span>{event.attendees} volunteers joined</span>
+            <span>{event.attendees || "0"} volunteers joined</span>
           </li>
         </ul>
 
@@ -73,6 +77,8 @@ export default function EventCard({
         >
           View Details
         </Link>
+
+        {actions && <div className="mt-3 flex gap-2">{actions}</div>}
       </div>
     </article>
   );

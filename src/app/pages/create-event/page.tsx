@@ -230,7 +230,7 @@ export default function CreateEventPage() {
       createdBy: session?.user.email,
       createdAt: new Date().toISOString(),
     };
-    console.log("event info", newEventInfo);
+    // console.log("event info", newEventInfo);
 
     try {
       const response = await fetch(
@@ -249,7 +249,7 @@ export default function CreateEventPage() {
       }
       const result = await response.json();
 
-      console.log("Event created:", result);
+      // console.log("Event created:", result);
 
       toast.success("Event created successfully!");
     } catch (error) {
@@ -468,11 +468,11 @@ export default function CreateEventPage() {
                 </Select.Trigger>
                 <Select.Popover className="z-50 w-[var(--trigger-width)] border-2 border-forest bg-white shadow-[6px_6px_0_0_var(--brand)] dark:border-brand dark:bg-card" >
                   <ListBox>
-                    <ListBox.Item className={authOption}>
-                      Upcomming
+                    <ListBox.Item id="upcoming" className={authOption}>
+                      Upcoming
                       <ListBox.ItemIndicator />
                     </ListBox.Item>
-                    <ListBox.Item className={authOption}>
+                    <ListBox.Item id="open" className={authOption}>
                       Open
                       <ListBox.ItemIndicator />
                     </ListBox.Item>

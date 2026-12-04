@@ -21,8 +21,8 @@ const navLinks = [
 
 const userMenu = [
   { label: "Create Event", href: "/pages/create-event" },
-  { label: "Manage Events", href: "/manage-events" },
-  { label: "Joined Events", href: "/joined-events" },
+  { label: "Manage Events", href: "/pages/manage-events" },
+  { label: "Joined Events", href: "/pages/joined-events" },
 ];
 
 /**

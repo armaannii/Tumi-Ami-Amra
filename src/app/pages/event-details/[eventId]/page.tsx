@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import { Suspense } from "react";
 import {
     ArrowLeft,
@@ -15,6 +16,9 @@ import Reveal from "@/components/ui/reveal";
 import SectionHeading from "@/components/ui/section-heading";
 import JoinEventButton from "@/components/events/join-event-button";
 import { buttonStyles } from "@/lib/ui";
+import { isOpenStatus, type Event } from "@/lib/type";
+import { getJoinCount, getJoinCounts, isJoined } from "@/lib/joins";
+import { getUserFromHeaders } from "@/lib/session";
 
 type Props = {
     params: Promise<{
@@ -45,9 +49,18 @@ async function EventDetails({ params }: Props) {
 
     if (!event) notFound();
 
-    const related = allEvents
+    const relatedEvents: Event[] = (allEvents as Event[])
         .filter((item) => item._id !== event._id)
         .slice(0, 3);
+
+    const [extraJoins, relatedJoins] = await Promise.all([
+        getJoinCount(eventId),
+        getJoinCounts(relatedEvents.map((item) => item._id)),
+    ]);
+    const sessionUser = await getUserFromHeaders(new Headers(await headers()));
+    const joined = sessionUser
+        ? await isJoined(eventId, sessionUser.email)
+        : false;
 
     return (
         <div className="min-h-screen bg-mist pt-28 pb-20 dark:bg-night">
@@ -76,12 +89,12 @@ async function EventDetails({ params }: Props) {
                                 <span
                                     className={cn(
                                         "border-2 px-3 py-1 font-display text-[11px] font-bold tracking-wider uppercase",
-                                        event.status === "open"
+                                        isOpenStatus(event.status)
                                             ? "border-forest bg-forest text-brand dark:border-brand dark:bg-night dark:text-brand"
                                             : "border-forest bg-white text-forest dark:border-brand dark:bg-card dark:text-brand",
                                     )}
                                 >
-                                    {event.status === "open" ? "Open" : "Upcoming"}
+                                    {isOpenStatus(event.status) ? "Open" : "Upcoming"}
                                 </span>
                             </div>
                         </div>
@@ -107,7 +120,16 @@ async function EventDetails({ params }: Props) {
                                     label="Date"
                                     value={event.date}
                                 />
-                                <MetaItem icon={Clock} label="Time" value={event.time} />
+                                <MetaItem
+                                    icon={Clock}
+                                    label="Time"
+                                    value={
+                                        event.time ??
+                                        (event.startTime || event.endTime
+                                            ? `${event.startTime?.slice(0, 5) ?? "—"} – ${event.endTime?.slice(0, 5) ?? "—"}`
+                                            : "—")
+                                    }
+                                />
                                 <MetaItem
                                     icon={MapPin}
                                     label="Location"
@@ -116,14 +138,16 @@ async function EventDetails({ params }: Props) {
                                 <MetaItem
                                     icon={Users}
                                     label="Volunteers"
-                                    value={`${event.attendees} joined`}
+                                    value={`${event.attendees + extraJoins} joined`}
                                 />
                             </dl>
 
                             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                                 <JoinEventButton
+                                    eventId={event._id}
                                     eventTitle={event.title}
-                                    closed={event.status !== "open"}
+                                    closed={!isOpenStatus(event.status)}
+                                    initialJoined={joined}
                                 />
                                 <Link
                                     href="/#recent-events"
@@ -159,9 +183,12 @@ async function EventDetails({ params }: Props) {
                         subtitle="There is always another way to make a difference."
                     />
                     <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-                        {related.map((item, index) => (
+                        {relatedEvents.map((item, index) => (
                             <Reveal key={item._id} delay={(index % 3) * 110}>
-                                <EventCard event={item} />
+                                <EventCard
+                                    event={item}
+                                    joinsCount={relatedJoins[item._id] ?? 0}
+                                />
                             </Reveal>
                         ))}
                     </div>

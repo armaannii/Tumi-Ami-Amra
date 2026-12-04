@@ -4,6 +4,8 @@ import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/ui/reveal";
 import EventCard from "@/components/ui/event-card";
 import { buttonStyles } from "@/lib/ui";
+import type { Event } from "@/lib/type";
+import { getJoinCounts } from "@/lib/joins";
 
 /** Latest-events grid: six sample event cards in a 3-column layout. */
 export default async function RecentEvents() {
@@ -11,7 +13,8 @@ export default async function RecentEvents() {
     if (!response.ok) {
         throw new Error(`Could not load events (${response.status})`);
     }
-    const eventInfo = await response.json();
+    const eventInfo: Event[] = await response.json();
+    const joinsCount = await getJoinCounts(eventInfo.map((event) => event._id));
 
   return (
     <section id="recent-events" className="py-20 lg:py-28">
@@ -27,7 +30,7 @@ export default async function RecentEvents() {
         <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {eventInfo.map((event, i) => (
             <Reveal key={event._id} delay={(i % 3) * 110}>
-              <EventCard event={event} />
+              <EventCard event={event} joinsCount={joinsCount[event._id] ?? 0} />
             </Reveal>
           ))}
         </div>
