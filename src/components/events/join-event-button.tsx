@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { Check, Loader2 } from "lucide-react";
+import { Check, Loader2, SquareArrowLeftExit } from "lucide-react";
 import { cn } from "cn";
 
 import { buttonStyles } from "@/lib/ui";
@@ -39,7 +39,7 @@ export default function JoinEventButton({
     if (isPending || busy) return;
     if (!isLoggedIn) {
       toast.error("Please log in to continue.");
-      router.push("/sign-in");
+      router.push("/pages/log-in");
       return;
     }
     setBusy(true);
@@ -93,10 +93,10 @@ export default function JoinEventButton({
       disabled={isPending || busy || (closed && !joined)}
       className={cn(
         buttonStyles(joined ? "outline" : "primary"),
-        "w-full cursor-pointer sm:w-auto",
+        "w-full cursor-pointer",
         (isPending || busy || (closed && !joined)) &&
         "cursor-not-allowed opacity-60",
-        className,
+        className, (joined ? "hover:bg-red-500 dark:hover:bg-red-500" : " ")
       )}
     >
       {isPending ? (
@@ -112,8 +112,8 @@ export default function JoinEventButton({
         "Registration closed"
       ) : joined ? (
         <>
-          <Check className="size-4" />
-          Joined — Leave
+          <SquareArrowLeftExit />
+          Leave this event
         </>
       ) : (
         "Join this event"

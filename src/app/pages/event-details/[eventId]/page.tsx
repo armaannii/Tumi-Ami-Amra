@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { Suspense } from "react";
 import {
@@ -17,7 +17,7 @@ import SectionHeading from "@/components/ui/section-heading";
 import JoinEventButton from "@/components/events/join-event-button";
 import { buttonStyles } from "@/lib/ui";
 import { type Event } from "@/lib/type";
-import { getUserFromHeaders } from "@/lib/session";
+import { auth } from "@/lib/auth";
 
 type Props = {
     params: Promise<{
@@ -25,7 +25,7 @@ type Props = {
     }>;
 };
 
-export default function EventDetailPage({ params }: Props) {
+export default async function EventDetailPage({ params }: Props) {
     return (
         <Suspense fallback={<EventDetailSkeleton />}>
             <EventDetails params={params} />
@@ -37,6 +37,9 @@ async function EventDetails({ params }: Props) {
     const { eventId } = await params;
     
     const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL}/${eventId}`);
+    if(response.status === 404){
+        notFound();
+    }
     if (!response.ok) {
         throw new Error(`Could not load events (${response.status})`);
     }
@@ -52,7 +55,6 @@ async function EventDetails({ params }: Props) {
         .filter((item) => item._id !== event._id)
         .slice(0, 3);
 
-    const sessionUser = await getUserFromHeaders(new Headers(await headers()));
 
     return (
         <div className="min-h-screen bg-mist pt-28 pb-20 dark:bg-night">

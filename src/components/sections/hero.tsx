@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowDown, MapPin } from "lucide-react";
 import Reveal from "@/components/ui/reveal";
 import { buttonStyles } from "@/lib/ui";
 
@@ -9,15 +9,11 @@ const HIGHLIGHTS = [
   "Volunteer hours tracked",
 ];
 
-/**
- * Full-bleed hero: background photo from the internet with a dark teal
- * overlay, uppercase Rubik headline, quick location chip and CTAs.
- */
+
 export default function Hero() {
   return (
     <section id="hero" className="relative isolate overflow-hidden">
-      {/* Background image (sourced from Pexels — free to use) */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      
       <img
         src="https://images.pexels.com/photos/6646873/pexels-photo-6646873.jpeg?auto=compress&cs=tinysrgb&w=1920"
         alt="Volunteers working together at a community event"
@@ -53,9 +49,9 @@ export default function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link href="/#recent-events" className={buttonStyles("primary")}>
               Browse Events
-              <ArrowRight className="size-4" />
+              <ArrowDown className="size-4" />
             </Link>
-            <Link href="/create-event" className={buttonStyles("light")}>
+            <Link href="/pages/create-event" className={buttonStyles("light")}>
               Organise an Event
             </Link>
           </div>

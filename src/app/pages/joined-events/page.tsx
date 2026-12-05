@@ -9,15 +9,15 @@ import EventCard from "@/components/ui/event-card";
 import JoinEventButton from "@/components/events/join-event-button";
 import { buttonStyles } from "@/lib/ui";
 import { Event, isOpenStatus } from "@/lib/type";
-import { getUserFromHeaders } from "@/lib/session";
-import { useSession } from "@/lib/auth-client";
+import { auth } from "@/lib/auth";
 
 export const instant = false;
 
 export default async function JoinedEventsPage() {
-  const user = await getUserFromHeaders(new Headers(await headers()));
+  const session = await auth.api.getSession({headers: await headers()});
+  const user = session?.user;
   const email = user?.email;
-  console.log('user', user)
+  // console.log('user', user)
 
   if (!user) {
     return (
@@ -51,6 +51,9 @@ export default async function JoinedEventsPage() {
     throw new Error(`Could not load events (${response.status})`);
   }
   const joinedEvents: Event[] = await response.json();
+  const events = joinedEvents.sort(
+    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+  )
   console.log('response', joinedEvents)
 
   return (
@@ -68,10 +71,10 @@ export default async function JoinedEventsPage() {
           </p>
         </div>
         <Link
-          href="/#recent-events"
+          href="/pages/upcomming-events"
           className={cn(buttonStyles("outline"), "w-full sm:w-auto")}
         >
-          Browse events
+          Browse upcomming events
         </Link>
       </div>
 
@@ -93,7 +96,7 @@ export default async function JoinedEventsPage() {
           </div>
         ) : (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {joinedEvents.map((event) => (
+            {events.map((event) => (
               <EventCard
                 key={event._id}
                 event={event}

@@ -6,8 +6,8 @@ import { cn } from "cn";
 
 import AllEventsExplorer from "@/components/events/all-events-explorer";
 import EventsPageShell from "@/components/events/events-page-shell";
-import { getAllEvents } from "@/lib/event-data";
 import { buttonStyles } from "@/lib/ui";
+import { Event } from "@/lib/type";
 
 export const metadata: Metadata = {
   title: "All Events | Tumi Ami Amra",
@@ -15,13 +15,16 @@ export const metadata: Metadata = {
     "Browse every volunteer opportunity near you. Search, filter and sort community events by cause, date and status.",
 };
 
-/* Events are fetched at request time, so let this route block on the server
-   like the other event dashboard pages. */
 export const instant = false;
 
 async function EventsExplorer() {
-  const { events, isDemo } = await getAllEvents();
-  return <AllEventsExplorer events={events} isDemo={isDemo} />;
+  const response = await fetch(process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL as string, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Could not load events (${response.status})`);
+  }
+  const events: Event[] = await response.json();
+  
+  return <AllEventsExplorer events={events}/>;
 }
 
 export default function AllEventsPage() {

@@ -1,13 +1,16 @@
+"use client"
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Reveal from "@/components/ui/reveal";
 import { buttonStyles } from "@/lib/ui";
+import { useSession } from "@/lib/auth-client";
 
-/**
- * Full-width call-to-action banner over a second background photo with a
- * heavy brand/teal overlay.
- */
+
+
 export default function CtaBanner() {
+
+  const {data} = useSession();
+
   return (
     <section className="relative isolate overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -36,11 +39,11 @@ export default function CtaBanner() {
             today — no fees, no commitments, just showing up.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/register" className={buttonStyles("primary")}>
+            <Link href={data ? "/pages/upcomming-events" : "/pages/log-in"} className={buttonStyles("primary")}>
               Join as a Volunteer
               <ArrowRight className="size-4" />
             </Link>
-            <Link href="/create-event" className={buttonStyles("light")}>
+            <Link href="/pages/create-event" className={buttonStyles("light")}>
               Host an Event
             </Link>
           </div>

@@ -16,7 +16,7 @@ export default function Home() {
       <Stats />
       <HowItWorks />
       <Features />
-      <Suspense>
+      <Suspense fallback={<p>Loading...</p>}>
         <RecentEvents />
       </Suspense>
       <Gallery />

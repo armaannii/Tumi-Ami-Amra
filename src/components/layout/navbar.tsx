@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, LogOut, Menu, UserRound, X } from "lucide-react";
 import { cn } from "cn";
@@ -68,12 +68,14 @@ export default function Navbar() {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <Suspense >
             <Link
-              href={"/#recent-events"}
+              href={"/pages/upcomming-events"}
               className="relative py-1 font-display text-[13px] font-semibold tracking-wide text-forest uppercase transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform hover:after:scale-x-100 dark:text-white dark:hover:text-brand"
             >
               Upcommign Events
             </Link>
+          </Suspense>
         </nav>
 
         {/* Right actions */}
@@ -96,14 +98,14 @@ export default function Navbar() {
                   </span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {
-                    session.user.image ? 
-                    <img
-                      src={session.user.image}
-                      alt={session.user.name}
-                      width={34}
-                      height={34}
-                      className="size-8.5 rounded-full object-cover"
-                    /> : <UserRound className="text-black dark:text-white"/>
+                    session.user.image ?
+                      <img
+                        src={session.user.image}
+                        alt={session.user.name}
+                        width={34}
+                        height={34}
+                        className="size-8.5 rounded-full object-cover"
+                      /> : <UserRound className="text-black dark:text-white" />
                   }
                   <ChevronDown
                     className={cn(
@@ -185,13 +187,13 @@ export default function Navbar() {
           aria-label="Mobile"
           className="border-t-2 border-forest/10 bg-white px-4 pb-6 pt-3 dark:border-white/10 dark:bg-night lg:hidden"
         >
-            <Link
-              href={"/#recent-events"}
-              onClick={() => setMobileOpen(false)}
-              className="block border-b border-forest/10 py-3 font-display text-sm font-semibold tracking-wide text-forest uppercase dark:border-white/10 dark:text-white"
-            >
-              Upcomming Events
-            </Link>
+          <Link
+            href="/pages/upcomming-events"
+            onClick={() => setMobileOpen(false)}
+            className="block border-b border-forest/10 py-3 font-display text-sm font-semibold tracking-wide text-forest uppercase dark:border-white/10 dark:text-white"
+          >
+            Upcomming Events
+          </Link>
           {session?.user ? (
             userMenu.map((item) => (
               <Link
