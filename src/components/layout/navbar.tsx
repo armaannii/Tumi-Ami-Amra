@@ -11,31 +11,18 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 
 
-const navLinks = [
-  { label: "Home", href: "/#hero" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "Upcomming Events", href: "/#recent-events" },
-  { label: "All Events", href: "/pages/all-events" },
-  { label: "Gallery", href: "/#gallery" },
-  { label: "Contact", href: "/#newsletter" },
-];
-
 const userMenu = [
   { label: "Create Event", href: "/pages/create-event" },
   { label: "Manage Events", href: "/pages/manage-events" },
   { label: "Joined Events", href: "/pages/joined-events" },
 ];
 
-/**
- * Sticky top navigation: logo, section links, theme toggle, and either a
- * Login button or (while `demoUser` is set) an avatar dropdown with the
- * signed-in user's name shown on hover — per the assignment's navbar spec.
- */
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const { data: session, isPending } = useSession();
+  const { data: session } = useSession();
   const router = useRouter();
 
 
@@ -81,15 +68,12 @@ export default function Navbar() {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
-          {navLinks.map((link) => (
             <Link
-              key={link.label}
-              href={link.href}
+              href={"/#recent-events"}
               className="relative py-1 font-display text-[13px] font-semibold tracking-wide text-forest uppercase transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform hover:after:scale-x-100 dark:text-white dark:hover:text-brand"
             >
-              {link.label}
+              Upcommign Events
             </Link>
-          ))}
         </nav>
 
         {/* Right actions */}
@@ -201,16 +185,13 @@ export default function Navbar() {
           aria-label="Mobile"
           className="border-t-2 border-forest/10 bg-white px-4 pb-6 pt-3 dark:border-white/10 dark:bg-night lg:hidden"
         >
-          {navLinks.map((link) => (
             <Link
-              key={link.label}
-              href={link.href}
+              href={"/#recent-events"}
               onClick={() => setMobileOpen(false)}
               className="block border-b border-forest/10 py-3 font-display text-sm font-semibold tracking-wide text-forest uppercase dark:border-white/10 dark:text-white"
             >
-              {link.label}
+              Upcomming Events
             </Link>
-          ))}
           {session?.user ? (
             userMenu.map((item) => (
               <Link

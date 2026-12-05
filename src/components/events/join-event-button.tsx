@@ -8,10 +8,10 @@ import { cn } from "cn";
 
 import { buttonStyles } from "@/lib/ui";
 import { useSession } from "@/lib/auth-client";
+import { Event } from "@/lib/type";
 
 type JoinEventButtonProps = {
-  eventId: string;
-  eventTitle: string;
+  event: Event
   closed?: boolean;
   initialJoined?: boolean;
   onLeave?: () => void;
@@ -20,8 +20,7 @@ type JoinEventButtonProps = {
 
 /** Joins or leaves an event. Membership is stored per signed-in user. */
 export default function JoinEventButton({
-  eventId,
-  eventTitle,
+  event,
   closed = false,
   initialJoined = false,
   onLeave,
@@ -45,7 +44,8 @@ export default function JoinEventButton({
     }
     setBusy(true);
 
-    const { name, email} = session.user;
+    const { name, email } = session.user;
+    const eventId = event._id;
 
     try {
       const response = await fetch(
@@ -59,8 +59,6 @@ export default function JoinEventButton({
         }
       );
 
-      // console.log('response', response);
-
       if (response.status === 401) {
         toast.error("Log in to join this event.");
         return;
@@ -73,8 +71,8 @@ export default function JoinEventButton({
       setJoined(nextJoined);
       toast.success(
         nextJoined
-          ? `You're joining “${eventTitle}”!`
-          : `You left “${eventTitle}”.`,
+          ? `You're joining “${event.title}”!`
+          : `You left “${event.title}”.`,
       );
       if (!nextJoined) onLeave?.();
       router.refresh();
@@ -84,6 +82,8 @@ export default function JoinEventButton({
     } finally {
       setBusy(false);
     }
+
+
   };
 
   return (
