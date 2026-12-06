@@ -37,13 +37,7 @@ export default async function EventDetailPage({ params }: Props) {
 async function EventDetails({ params }: Props) {
     const { eventId } = await params;
 
-    const token = await getServerToken();
-
-    const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/event-info/${eventId}`, {
-        headers: {
-            authorization: `Bearer ${token}`,
-        }
-    });
+    const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/event-info/${eventId}`);
     if (response.status === 404) {
         notFound();
     }
