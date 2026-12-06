@@ -9,6 +9,7 @@ import { cn } from "cn";
 import { buttonStyles } from "@/lib/ui";
 import { useSession } from "@/lib/auth-client";
 import { Event } from "@/lib/type";
+import { getClientToken } from "@/lib/getClientToken";
 
 type JoinEventButtonProps = {
   event: Event
@@ -33,7 +34,7 @@ export default function JoinEventButton({
   const { data: session, isPending } = useSession();
   const isLoggedIn = !!session?.user;
 
-  const url = "http://localhost:5000";
+  const url = process.env.NEXT_PUBLIC_SERVER_URL as string;
 
   const handleToggle = async () => {
     if (isPending || busy) return;
@@ -47,6 +48,8 @@ export default function JoinEventButton({
     const { name, email } = session.user;
     const eventId = event._id;
 
+    const token = await getClientToken();
+
     try {
       const response = await fetch(
         joined ? `${url}/event-joins-user/${eventId}` : `${url}/event-joins-user`,
@@ -54,6 +57,7 @@ export default function JoinEventButton({
           method: joined ? "DELETE" : "POST",
           headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${token}`
           },
           body: joined ? JSON.stringify({ email }) : JSON.stringify({ eventId, name, email }),
         }

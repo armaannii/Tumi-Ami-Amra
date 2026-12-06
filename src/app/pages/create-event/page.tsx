@@ -36,7 +36,7 @@ import {
   Users,
 } from "lucide-react";
 
-import { useSession } from "@/lib/auth-client";
+import { authClient, useSession } from "@/lib/auth-client";
 import {
   authFieldInput,
   authFieldLabel,
@@ -44,6 +44,7 @@ import {
   authSubmitButton,
 } from "@/components/auth/auth-shell";
 import { buttonStyles } from "@/lib/ui";
+import { getClientToken } from "@/lib/getClientToken";
 
 /* ---------- Event type dropdown (plus a manual "Other" option) ---------- */
 const EVENT_TYPES = [
@@ -230,15 +231,17 @@ export default function CreateEventPage() {
       createdBy: session?.user.email,
       createdAt: new Date().toISOString(),
     };
-    // console.log("event info", newEventInfo);
+
+    const token = await getClientToken();
 
     try {
       const response = await fetch(
-        process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL as string,
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/event-info`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(newEventInfo),
         }
@@ -249,7 +252,7 @@ export default function CreateEventPage() {
       }
       const result = await response.json();
 
-      // console.log("Event created:", result);
+      console.log("Event created:", result);
 
       toast.success("Event created successfully!");
     } catch (error) {
@@ -410,7 +413,7 @@ export default function CreateEventPage() {
 
             {/* Date: min is tomorrow (picker + native guard), plus a hard
                 future-date check inside validate() */}
-            <TextField name="date">
+            <TextField name="date" isRequired>
               <Label className={authFieldLabel}>Event Date</Label>
 
               <Input
@@ -421,12 +424,39 @@ export default function CreateEventPage() {
                   setEventDate(e.target.value);
                   clearError("date");
                 }}
-                className={fieldCls("date")}
+                className={cn(
+                  fieldCls("date"),
+                  "[color-scheme:light] dark:[color-scheme:dark]",
+                )}
               />
+              
 
               <FieldMessage message={errors.date} />
             </TextField>
+          </div>
 
+          {/* Manual event type, shown when "Other" is picked */}
+          {typeKey === "custom" && (
+            <TextField name="customType" isRequired>
+              <Label className={authFieldLabel}>Your Event Type</Label>
+
+              <Input
+                value={customType}
+                onChange={(e) => {
+                  setCustomType(e.target.value);
+                  clearError("customType");
+                }}
+                placeholder="e.g. Beach De-Salination"
+                className={fieldCls("customType")}
+              />
+
+              <FieldMessage message={errors.customType} />
+            </TextField>
+          )}
+
+
+          {/* time and status */}
+          <div className="grid grid-cols-2 gap-4">
             {/* time */}
             <div className="flex gap-4">
               <TimeField
@@ -440,6 +470,7 @@ export default function CreateEventPage() {
                   <TimeField.Input >{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
                 </TimeField.Group>
               </TimeField>
+
               <TimeField
                 className="w-[256px]"
                 name="endTime"
@@ -456,7 +487,7 @@ export default function CreateEventPage() {
             {/* status */}
             <div>
               <Select isRequired className="w-full" name="status" placeholder="Select one">
-                <Label className={cn(authFieldLabel, "mb-1.5 block")}>Status</Label>
+                <Label className={cn(authFieldLabel, "block")}>Status</Label>
                 <Select.Trigger
                   className={cn(
                     authFieldInput,
@@ -483,24 +514,6 @@ export default function CreateEventPage() {
             </div>
           </div>
 
-          {/* Manual event type, shown when "Other" is picked */}
-          {typeKey === "custom" && (
-            <TextField name="customType">
-              <Label className={authFieldLabel}>Your Event Type</Label>
-
-              <Input
-                value={customType}
-                onChange={(e) => {
-                  setCustomType(e.target.value);
-                  clearError("customType");
-                }}
-                placeholder="e.g. Beach De-Salination"
-                className={fieldCls("customType")}
-              />
-
-              <FieldMessage message={errors.customType} />
-            </TextField>
-          )}
 
           {/* Description */}
           <div className="flex flex-col gap-1.5">

@@ -7,6 +7,7 @@ import { Loader2, Trash2 } from "lucide-react";
 import { cn } from "cn";
 
 import { buttonStyles } from "@/lib/ui";
+import { getClientToken } from "@/lib/getClientToken";
 
 export default function DeleteEventButton({
   eventId,
@@ -26,12 +27,19 @@ export default function DeleteEventButton({
     ) {
       return;
     }
-
     setBusy(true);
+
+    const token = await getClientToken();
+
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL}/${eventId}`,
-        { method: "DELETE" },
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/event-info/${eventId}`,
+        {
+          method: "DELETE",
+          headers: {
+            authorization: `Bearer ${token}`,
+          }
+        },
       );
       if (!response.ok) throw new Error("Delete failed");
       toast.success("Event deleted.");

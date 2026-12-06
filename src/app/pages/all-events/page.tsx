@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export const instant = false;
 
 async function EventsExplorer() {
-  const response = await fetch(process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL as string, { cache: "no-store" });
+  const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/event-info`, { cache: "no-store" });
   if (!response.ok) {
     throw new Error(`Could not load events (${response.status})`);
   }

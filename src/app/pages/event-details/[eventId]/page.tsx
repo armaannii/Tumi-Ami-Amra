@@ -18,6 +18,7 @@ import JoinEventButton from "@/components/events/join-event-button";
 import { buttonStyles } from "@/lib/ui";
 import { type Event } from "@/lib/type";
 import { auth } from "@/lib/auth";
+import { getServerToken } from "@/lib/getServerToken";
 
 type Props = {
     params: Promise<{
@@ -35,25 +36,31 @@ export default async function EventDetailPage({ params }: Props) {
 
 async function EventDetails({ params }: Props) {
     const { eventId } = await params;
-    
-    const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL}/${eventId}`);
-    if(response.status === 404){
+
+    const token = await getServerToken();
+
+    const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/event-info/${eventId}`, {
+        headers: {
+            authorization: `Bearer ${token}`,
+        }
+    });
+    if (response.status === 404) {
         notFound();
     }
     if (!response.ok) {
         throw new Error(`Could not load events (${response.status})`);
     }
     const event = await response.json();
-    
-    const allResponse = await fetch(process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL as string);
-    const allEvents = await allResponse.json();
-    // console.log("first", event)
-
     if (!event) notFound();
 
-    const relatedEvents: Event[] = (allEvents as Event[])
-        .filter((item) => item._id !== event._id)
-        .slice(0, 3);
+    const allResponse = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/event-info`);
+    const allEvents: Event[] = await allResponse.json();
+
+    const relatedEvents: Event[] = allEvents
+        .filter((item) => 
+            item._id !== event._id &&
+            item.category === event.category
+        ).slice(0, 5);
 
 
     return (
@@ -83,7 +90,7 @@ async function EventDetails({ params }: Props) {
                                 <span
                                     className={cn(
                                         "border-2 px-3 py-1 font-display text-[11px] font-bold tracking-wider uppercase",
-                                         "border-forest bg-forest text-brand dark:border-brand dark:bg-night dark:text-brand"
+                                        "border-forest bg-forest text-brand dark:border-brand dark:bg-night dark:text-brand"
                                     )}
                                 >
                                     {event.status}
@@ -134,13 +141,14 @@ async function EventDetails({ params }: Props) {
                                 />
                             </dl>
 
-                            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                                 <JoinEventButton
                                     event={event}
+                                    className="flex-1"
                                 />
                                 <Link
                                     href="/pages/all-events"
-                                    className={cn(buttonStyles("outline"), "w-full sm:w-auto")}
+                                    className={cn(buttonStyles("outline"), "w-full sm:w-auto flex-1")}
                                 >
                                     Browse all events
                                 </Link>
@@ -155,7 +163,7 @@ async function EventDetails({ params }: Props) {
                             About this event
                         </h2>
                         <p className="mt-4  text-sm leading-relaxed text-muted-foreground sm:text-base">
-                            
+
                             {event.description}
                         </p>
                     </div>

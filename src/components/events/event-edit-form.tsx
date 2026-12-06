@@ -13,6 +13,7 @@ import {
 } from "@/components/auth/auth-shell";
 import { buttonStyles } from "@/lib/ui";
 import { Event, isOpenStatus } from "@/lib/type";
+import { getClientToken } from "@/lib/getClientToken";
 
 const CATEGORIES = [
   "Cleanup",
@@ -84,18 +85,21 @@ export default function EventEditForm({ event }: { event: Event }) {
     const formData = new FormData(e.currentTarget);
     const newData = Object.fromEntries(formData.entries());
 
-    console.log("updated data: ", newData);
-
     setBusy(true);
+
+    const token = await getClientToken();
+
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL}/${event._id}`,
+      const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/event-info/${event._id}`,
         {
           method: "PATCH",
-          headers: { "Content-Type": "application/json" },
+          headers: { 
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+          },
           body: JSON.stringify(newData),
         },
       );
-      console.log("response from server", response);
 
       if (!response.ok) throw new Error("Update failed");
       toast.success("Event updated.");

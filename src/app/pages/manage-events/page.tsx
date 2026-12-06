@@ -7,15 +7,15 @@ import EventsPageShell from "@/components/events/events-page-shell";
 import DeleteEventButton from "@/components/events/delete-event-button";
 import EventCard from "@/components/ui/event-card";
 import { buttonStyles } from "@/lib/ui";
-import { getUserFromHeaders } from "@/lib/session";
 import { Event } from "@/lib/type";
+import { auth } from "@/lib/auth";
 
 export const instant = false;
 
 export default async function ManageEventsPage() {
-    const user = await getUserFromHeaders(new Headers(await headers()));
+    const session = await auth.api.getSession({ headers: await headers() });
 
-    if (!user) {
+    if (!session?.user) {
         return (
             <EventsPageShell>
                 <div className="flex min-h-[60vh] flex-col items-center justify-center py-6 text-center">
@@ -41,15 +41,12 @@ export default async function ManageEventsPage() {
         );
     }
 
-    async function listEvents(): Promise<Event[]> {
-        const response = await fetch(process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL as string, { cache: "no-store" });
-        if (!response.ok) {
-            throw new Error(`Could not load events (${response.status})`);
-        }
-        return response.json();
+    const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/event-info`, { cache: "no-store" });
+    if (!response.ok) {
+        throw new Error(`Could not load events (${response.status})`);
     }
-    const allEvents = await listEvents();
-    const myEvents = allEvents.filter((event) => event.createdBy === user.email);
+    const allEvents: Event[] = await response.json();
+    const myEvents = allEvents.filter((event) => event.createdBy === session.user.email);
 
     return (
         <EventsPageShell>
@@ -94,7 +91,7 @@ export default async function ManageEventsPage() {
                                 actions={
                                     <>
                                         <Link
-                                            href={`/pages/manage-events/${event._id}/edit`}
+                                            href={`/pages/manage-events/${event._id}/update`}
                                             className={cn(
                                                 buttonStyles("outline"),
                                                 "flex-1 py-2.5 text-xs",

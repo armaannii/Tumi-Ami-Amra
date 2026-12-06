@@ -46,7 +46,7 @@ export default async function JoinedEventsPage() {
   }
 
   // const { data } = useSession();
-  const response = await fetch(`http://localhost:5000/joined-events/${email}`);
+  const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/joined-events/${email}`);
   if (!response.ok) {
     throw new Error(`Could not load events (${response.status})`);
   }

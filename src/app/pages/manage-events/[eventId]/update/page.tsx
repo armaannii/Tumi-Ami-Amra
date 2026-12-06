@@ -3,8 +3,8 @@ import { notFound, redirect } from "next/navigation";
 
 import EventsPageShell from "@/components/events/events-page-shell";
 import EventEditForm from "@/components/events/event-edit-form";
-import { getUserFromHeaders } from "@/lib/session";
 import { Suspense } from "react";
+import { auth } from "@/lib/auth";
 
 type Props = {
   params: Promise<{ eventId: string }>;
@@ -14,19 +14,21 @@ export const instant = false;
 
 export default async function EditEventPage({ params }: Props) {
   const { eventId } = await params;
-  const user = await getUserFromHeaders(new Headers(await headers()));
+  const session = await auth.api.getSession({
+    headers: await headers()
+  });
 
-  if (!user) {
+  if (!session) {
     redirect("/pages/log-in");
   }
 
-  const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_EVENT_INFO_URL}/${eventId}`);
+  const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/event-info/${eventId}`);
   const event = await response.json();
 
   if (!event) notFound();
 
-  if (event.createdBy !== user.email) {
-    redirect("/pages/manage-events");
+  if (event.createdBy !== session?.user.email) {
+    redirect("/");
   }
 
   return (
