@@ -60,10 +60,10 @@ export default function Features() {
           <div className="border-4 border-forest dark:border-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=1000"
-              alt="Volunteers sorting donations together"
+              src="https://www.icrc.org/sites/default/files/styles/desktop_full/public/2025-02/IMG-20241127-WA0001_0.jpg.webp?h=4e65f7db&itok=Q4AJGWgW"
+              alt="Red Crescent Society were trained in the principles of Safer Access Framework"
               loading="lazy"
-              className="aspect-[4/5] w-full object-cover sm:aspect-[4/3] lg:aspect-[4/5]"
+              className="aspect-[4/5] w-full aspect-video object-cover sm:aspect-[4/3] lg:aspect-[4/5]"
             />
           </div>
 

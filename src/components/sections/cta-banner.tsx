@@ -15,8 +15,8 @@ export default function CtaBanner() {
     <section className="relative isolate overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="https://images.pexels.com/photos/6647026/pexels-photo-6647026.jpeg?auto=compress&cs=tinysrgb&w=1920"
-        alt="Volunteers celebrating after an event"
+        src="https://ik.imagekit.io/a4izklulj/images/2024/09/devastating-floods-affect-the-lives-of-over-5-million-jaago-foundation-and-volunteer-for-bangladesh-launch-initiative-to-provide-relief-support-1_1725885484_ulkvhqbqo.jpg?f-auto,w-1095"
+        alt="Colourful Mangal Shobhajatra masks carried through the streets of Dhaka"
         loading="lazy"
         className="absolute inset-0 -z-20 size-full object-cover object-center"
       />

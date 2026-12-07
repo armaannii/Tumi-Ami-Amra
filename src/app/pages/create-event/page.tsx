@@ -45,6 +45,7 @@ import {
 } from "@/components/auth/auth-shell";
 import { buttonStyles } from "@/lib/ui";
 import { getClientToken } from "@/lib/getClientToken";
+import Skeleton from "@/components/ui/skeleton";
 
 /* ---------- Event type dropdown (plus a manual "Other" option) ---------- */
 const EVENT_TYPES = [
@@ -267,12 +268,7 @@ export default function CreateEventPage() {
   if (isPending) {
     return (
       <CreateEventShell>
-        <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-muted-foreground">
-          <Loader2 className="size-6 animate-spin text-forest dark:text-brand" />
-          <p className="font-display text-xs font-bold tracking-[0.2em] uppercase">
-            Checking your session…
-          </p>
-        </div>
+        <CreateEventSkeleton />
       </CreateEventShell>
     );
   }
@@ -696,5 +692,80 @@ export default function CreateEventPage() {
         </aside>
       </div>
     </CreateEventShell>
+  );
+}
+
+function CreateEventSkeleton() {
+  return (
+    <div aria-busy="true">
+      <span className="sr-only">Loading the event form…</span>
+
+      <div className="text-center">
+        <Skeleton className="mx-auto h-7 w-32" />
+        <Skeleton className="mx-auto mt-4 h-10 w-80 max-w-full" />
+        <Skeleton className="mx-auto mt-3 h-4 w-96 max-w-full" />
+        <Skeleton className="mx-auto mt-5 h-8 w-60" />
+      </div>
+
+      <div className="mt-10 grid gap-6 lg:grid-cols-5">
+        <div className="border-2 border-forest bg-white p-5 shadow-[8px_8px_0_0_var(--brand)] sm:p-7 lg:col-span-3 dark:border-brand dark:bg-card">
+          <div className="space-y-2">
+            <Skeleton className="h-3 w-24" />
+            <Skeleton className="h-12 w-full" />
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {[0, 1].map((item) => (
+              <div key={item} className="space-y-2">
+                <Skeleton className="h-3 w-24" />
+                <Skeleton className="h-12 w-full" />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {[0, 1].map((item) => (
+              <div key={item} className="space-y-2">
+                <Skeleton className="h-3 w-20" />
+                <Skeleton className="h-12 w-full" />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 space-y-2">
+            <Skeleton className="h-3 w-24" />
+            <Skeleton className="h-32 w-full" />
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {[0, 1].map((item) => (
+              <div key={item} className="space-y-2">
+                <Skeleton className="h-3 w-28" />
+                <Skeleton className="h-12 w-full" />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-col gap-3 border-t-2 border-dashed border-forest/15 pt-4 dark:border-white/15 sm:flex-row">
+            <Skeleton className="h-12 flex-1" />
+            <Skeleton className="h-12 flex-1" />
+          </div>
+        </div>
+
+        <div className="lg:col-span-2">
+          <Skeleton className="h-3 w-24" />
+          <div className="mt-3 border-2 border-forest/15 bg-white dark:border-white/15 dark:bg-card">
+            <Skeleton className="aspect-[16/10] w-full" />
+            <div className="space-y-3 p-5">
+              <Skeleton className="h-6 w-4/5" />
+              <Skeleton className="h-4 w-3/5" />
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="h-4 w-1/2" />
+              <Skeleton className="mt-5 h-10 w-full" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

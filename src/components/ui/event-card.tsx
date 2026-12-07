@@ -18,7 +18,7 @@ export default function EventCard({
   return (
     <article
       className={cn(
-        "group flex flex-col border-2 border-forest/15 bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-forest hover:shadow-[8px_8px_0_0_var(--brand)] dark:border-white/15 dark:bg-card dark:hover:border-brand",
+        "group flex flex-col border-2 border-forest/15 bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-forest hover:shadow-[8px_8px_0_0_var(--brand)] dark:border-white/15 dark:bg-card dark:hover:border-brand h-full",
         className,
       )}
     >

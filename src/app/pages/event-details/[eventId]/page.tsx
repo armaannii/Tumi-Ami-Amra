@@ -14,6 +14,7 @@ import { cn } from "cn";
 import EventCard from "@/components/ui/event-card";
 import Reveal from "@/components/ui/reveal";
 import SectionHeading from "@/components/ui/section-heading";
+import Skeleton from "@/components/ui/skeleton";
 import JoinEventButton from "@/components/events/join-event-button";
 import { buttonStyles } from "@/lib/ui";
 import { type Event } from "@/lib/type";
@@ -210,23 +211,60 @@ function MetaItem({
 
 function EventDetailSkeleton() {
     return (
-        <div className="min-h-screen bg-mist pt-28 pb-20 dark:bg-night">
+        <div className="min-h-screen bg-mist pt-28 pb-20 dark:bg-night" aria-busy="true">
+            <span className="sr-only">Loading event details…</span>
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="h-5 w-32 animate-pulse bg-forest/10 dark:bg-white/10" />
+                <Skeleton className="h-5 w-32" />
                 <div className="mt-8 grid gap-10 lg:grid-cols-2">
-                    <div className="aspect-[4/3] animate-pulse border-2 border-forest/15 bg-forest/5 dark:border-white/15 dark:bg-white/5" />
+                    <Skeleton className="aspect-[4/3] w-full border-2 border-forest/15 dark:border-white/15" />
                     <div className="space-y-4">
-                        <div className="h-5 w-28 animate-pulse bg-forest/10 dark:bg-white/10" />
-                        <div className="h-12 w-full animate-pulse bg-forest/10 dark:bg-white/10" />
-                        <div className="h-4 w-2/3 animate-pulse bg-forest/10 dark:bg-white/10" />
-                        <div className="grid gap-4 sm:grid-cols-2">
+                        <Skeleton className="h-5 w-28" />
+                        <Skeleton className="h-12 w-full" />
+                        <Skeleton className="h-4 w-2/3" />
+                        <div className="grid gap-4 pt-4 sm:grid-cols-2">
                             {[0, 1, 2, 3].map((item) => (
-                                <div
+                                <Skeleton
                                     key={item}
-                                    className="h-20 animate-pulse bg-forest/5 dark:bg-white/5"
+                                    className="h-20 border-2 border-forest/15 dark:border-white/15"
                                 />
                             ))}
                         </div>
+                        <div className="flex flex-col gap-4 pt-4 sm:flex-row">
+                            <Skeleton className="h-12 flex-1" />
+                            <Skeleton className="h-12 flex-1" />
+                        </div>
+                    </div>
+                </div>
+
+                <div className="mt-16 border-2 border-forest bg-white p-6 shadow-[8px_8px_0_0_var(--brand)] sm:p-8 dark:border-brand dark:bg-card">
+                    <Skeleton className="h-8 w-56" />
+                    <div className="mt-4 space-y-2">
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-3/4" />
+                    </div>
+                </div>
+
+                <div className="mt-20">
+                    <div className="mx-auto max-w-2xl text-center">
+                        <Skeleton className="mx-auto h-7 w-28" />
+                        <Skeleton className="mx-auto mt-4 h-10 w-72 max-w-full" />
+                    </div>
+                    <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+                        {[0, 1, 2].map((item) => (
+                            <div
+                                key={item}
+                                className="border-2 border-forest/15 bg-white dark:border-white/15 dark:bg-card"
+                            >
+                                <Skeleton className="aspect-[16/10] w-full" />
+                                <div className="space-y-3 p-5">
+                                    <Skeleton className="h-6 w-4/5" />
+                                    <Skeleton className="h-4 w-3/5" />
+                                    <Skeleton className="h-4 w-2/3" />
+                                    <Skeleton className="mt-5 h-10 w-full" />
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>

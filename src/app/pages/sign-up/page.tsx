@@ -176,7 +176,7 @@ export default function SignUpPage() {
         >
           <Label className={authFieldLabel}>Password</Label>
           <Input
-            placeholder="At least 8 characters"
+            placeholder="At least 6 characters"
             className={authFieldInput}
             value={password}
             onChange={(e) => setPassword(e.target.value)}

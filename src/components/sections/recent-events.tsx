@@ -9,16 +9,20 @@ import type { Event } from "@/lib/type";
 
 export const instant = false;
 
-export default async function RecentEvents() {
+async function getRecentEvents(): Promise<Event[]> {
   const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/event-info`, { cache: "no-store" });
   if (!response.ok) {
     throw new Error(`Could not load events (${response.status})`);
   }
   const eventInfo: Event[] = await response.json();
   const sortedEvents = eventInfo.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-  const events = sortedEvents.filter(
+  return sortedEvents.filter(
     (event) => new Date(event.date).getTime() >= Date.now()
   ).slice(0, 6);
+}
+
+export default async function RecentEvents() {
+  const events = await getRecentEvents();
 
   return (
     <section id="recent-events" className="py-20 lg:py-28">

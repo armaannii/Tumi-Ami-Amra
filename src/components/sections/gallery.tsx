@@ -3,34 +3,34 @@ import Reveal from "@/components/ui/reveal";
 
 const PHOTOS = [
   {
-    src: "https://images.pexels.com/photos/6647012/pexels-photo-6647012.jpeg?auto=compress&cs=tinysrgb&w=800",
-    alt: "Volunteers packing relief supplies",
+    src: "/images/gallery-relief-packing.jpg",
+    alt: "Volunteers from Needy Foundation distributing relief sacks to fire-affected families",
     span: "sm:col-span-2 sm:row-span-2",
-    label: "Flood relief packing",
+    label: "Relief distribution",
   },
   {
-    src: "https://images.pexels.com/photos/6646781/pexels-photo-6646781.jpeg?auto=compress&cs=tinysrgb&w=600",
-    alt: "Hands planting a sapling",
+    src: "/images/gallery-tree-plantation.jpg",
+    alt: "College students holding a banner at a tree plantation rally in Bangladesh",
     span: "",
     label: "Tree plantation",
   },
   {
-    src: "https://images.pexels.com/photos/6568953/pexels-photo-6568953.jpeg?auto=compress&cs=tinysrgb&w=600",
-    alt: "Community volunteers cheering together",
+    src: "/images/gallery-volunteer-team.jpg",
+    alt: "Volunteer for Bangladesh team holding a water distribution drive banner",
     span: "",
-    label: "Volunteer meetup",
+    label: "Volunteer team",
   },
   {
-    src: "https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=600",
-    alt: "Cleaning a public space",
+    src: "/images/gallery-beach-cleanup.jpg",
+    alt: "A volunteer collecting litter during a beach clean-up on Saint Martin's Island",
     span: "",
-    label: "Clean-up drive",
+    label: "Beach clean-up",
   },
   {
-    src: "https://images.pexels.com/photos/6647025/pexels-photo-6647025.jpeg?auto=compress&cs=tinysrgb&w=600",
-    alt: "Volunteers distributing food",
+    src: "https://live.staticflickr.com/7927/40038140323_21ec284d77_c.jpg",
+    alt: "Happy moment",
     span: "",
-    label: "Food distribution",
+    label: "Happy moment",
   },
 ];
 

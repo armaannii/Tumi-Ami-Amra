@@ -6,9 +6,9 @@ import { ChevronDown, LogOut, Menu, UserRound, X } from "lucide-react";
 import { cn } from "cn";
 import ThemeToggle from "./theme-toggle";
 import { signOut, useSession } from "@/lib/auth-client";
-import { Button } from "@heroui/react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { Button } from "@heroui/react";
 
 
 const userMenu = [
@@ -83,8 +83,8 @@ export default function Navbar() {
           <ThemeToggle />
 
           {session?.user ? (
-            <div ref={menuRef} className="relative hidden sm:block">
-              <div className="flex gap-4 items-center">
+            <div ref={menuRef} className="relative hidden lg:block">
+              <div className="flex items-center gap-4">
                 <button
                   type="button"
                   onClick={() => setMenuOpen((v) => !v)}
@@ -96,7 +96,7 @@ export default function Navbar() {
                   <span className="max-w-0 overflow-hidden font-display text-xs font-semibold whitespace-nowrap text-forest uppercase opacity-0 transition-all duration-300 group-hover:max-w-40 group-hover:opacity-100 dark:text-brand">
                     {session.user.name}
                   </span>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
+
                   {
                     session.user.image ?
                       <img
@@ -116,7 +116,7 @@ export default function Navbar() {
                 </button>
                 <Button
                   onClick={() => handleSignOut()}
-                  className="font-bold py-6 hover:text-red-700 hover:bg-red-100"
+                  className="font-bold text-red-600 bg-white/15 rounded-2xl border-2 px-2 py-4.5 hover:text-white hover:bg-red-500 dark:bg-forest"
                 >
                   <LogOut size={17} />
                   Log Out
@@ -148,13 +148,13 @@ export default function Navbar() {
                     </Link>
                   ))}
                   <div className="border-t-2 border-forest/10 dark:border-white/10">
-                    <Button
+                    <button
                       onClick={() => handleSignOut()}
-                      className="font-bold text-red-600 bg-white dark:bg-forest"
+                      className="flex items-center gap-2 pl-4 w-full py-1 font-bold text-red-600 bg-white hover:text-white hover:bg-red-500 dark:bg-forest"
                     >
                       <LogOut size={17} />
                       Log Out
-                    </Button>
+                    </button>
                   </div>
                 </div>
               )}
@@ -195,23 +195,57 @@ export default function Navbar() {
             Upcomming Events
           </Link>
           {session?.user ? (
-            userMenu.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="block py-3 font-display text-sm font-semibold tracking-wide text-brand uppercase dark:text-brand"
+            <>
+              <div className="mt-3 flex items-center gap-3 border-b border-forest/10 py-3 dark:border-white/10">
+                {session.user.image ? (
+                  <img
+                    src={session.user.image}
+                    alt={session.user.name}
+                    width={40}
+                    height={40}
+                    className="size-10 shrink-0 rounded-full object-cover"
+                  />
+                ) : (
+                  <UserRound className="size-10 shrink-0 text-forest dark:text-brand" />
+                )}
+                <div className="min-w-0">
+                  <p className="truncate font-display text-sm font-bold text-forest uppercase dark:text-brand">
+                    {session.user.name}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {session.user.email}
+                  </p>
+                </div>
+              </div>
+              {userMenu.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="block py-3 font-display text-sm font-semibold tracking-wide text-brand uppercase dark:text-brand"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  handleSignOut();
+                }}
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-red-600 px-5 py-3 font-display text-sm font-bold tracking-wide text-red-600 uppercase transition-colors hover:bg-red-500 hover:text-white dark:bg-night"
               >
-                {item.label}
-              </Link>
-            ))
+                <LogOut size={17} />
+                Log Out
+              </button>
+            </>
           ) : (
             <Link
-              href="/login"
+              href="/pages/log-in"
               onClick={() => setMobileOpen(false)}
               className="mt-4 inline-flex border-2 border-forest bg-brand px-6 py-3 font-display text-sm font-bold text-forest uppercase"
             >
-              Login
+              Log In
             </Link>
           )}
         </nav>

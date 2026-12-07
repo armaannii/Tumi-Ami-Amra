@@ -15,8 +15,8 @@ export default function Hero() {
     <section id="hero" className="relative isolate overflow-hidden">
       
       <img
-        src="https://images.pexels.com/photos/6646873/pexels-photo-6646873.jpeg?auto=compress&cs=tinysrgb&w=1920"
-        alt="Volunteers working together at a community event"
+        src="https://amalbangladesh.org/wp-content/uploads/2024/01/07-1024x684.png"
+        alt="Impactful Stories for inspiring volunteers"
         className="absolute inset-0 -z-20 size-full object-cover object-center"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/92 via-night/80 to-night/45" />

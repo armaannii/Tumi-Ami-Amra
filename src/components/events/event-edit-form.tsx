@@ -14,6 +14,7 @@ import {
 import { buttonStyles } from "@/lib/ui";
 import { Event, isOpenStatus } from "@/lib/type";
 import { getClientToken } from "@/lib/getClientToken";
+import { useSession } from "@/lib/auth-client";
 
 const CATEGORIES = [
   "Cleanup",
@@ -48,6 +49,7 @@ const isValidHttpUrl = (value: string) => {
 /** Prefilled form for updating an event the signed-in user created. */
 export default function EventEditForm({ event }: { event: Event }) {
   const router = useRouter();
+  const { data: session } = useSession();
 
   const matchingCategory = CATEGORIES.find(
     (category) => category.toLowerCase() === event.category?.toLowerCase(),
@@ -81,9 +83,14 @@ export default function EventEditForm({ event }: { event: Event }) {
       return toast.error("Enter a valid thumbnail URL.");
     if (category === "Other" && !customCategory.trim())
       return toast.error("Type your event type.");
-    
+
     const formData = new FormData(e.currentTarget);
     const newData = Object.fromEntries(formData.entries());
+
+    if (!session) {
+      router.push("/pages/log-in");
+      return;
+    }
 
     setBusy(true);
 
@@ -93,7 +100,7 @@ export default function EventEditForm({ event }: { event: Event }) {
       const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/event-info/${event._id}`,
         {
           method: "PATCH",
-          headers: { 
+          headers: {
             "Content-Type": "application/json",
             authorization: `Bearer ${token}`,
           },
