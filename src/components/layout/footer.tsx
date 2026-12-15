@@ -14,18 +14,18 @@ const COLUMNS = [
   {
     title: "For Organisers",
     links: [
-      { label: "Create Event", href: "/create-event" },
-      { label: "Manage Events", href: "/manage-events" },
-      { label: "Joined Events", href: "/joined-events" },
+      { label: "Create Event", href: "/pages/create-event" },
+      { label: "Manage Events", href: "/pages/manage-events" },
+      { label: "Joined Events", href: "/pages/joined-events" },
       { label: "Event Guidelines", href: "/#how-it-works" },
     ],
   },
   {
     title: "Account",
     links: [
-      { label: "Login", href: "/login" },
-      { label: "Register", href: "/register" },
-      { label: "Password Reset", href: "/forgot-password" },
+      { label: "Login", href: "/pages/log-in" },
+      { label: "Register", href: "/pages/sign-up" },
+      { label: "Password Reset", href: "" },
     ],
   },
 ];
