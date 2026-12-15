@@ -55,8 +55,8 @@ const SOCIALS: { label: string; href: string; path: string }[] = [
 ];
 
 const CONTACTS = [
-  { icon: MapPin, text: "House 42, Road 11, Banani, Dhaka 1213" },
-  { icon: Phone, text: "+880 1700-000000" },
+  { icon: MapPin, text: "House 00, Road 00, Banani, Dhaka" },
+  { icon: Phone, text: "+880 0000-000000" },
   { icon: Mail, text: "hello@tumi-amiamra.org" },
 ];
 

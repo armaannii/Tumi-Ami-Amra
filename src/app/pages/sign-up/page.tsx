@@ -25,12 +25,14 @@ import AuthShell, {
   GoogleIcon,
 } from "@/components/auth/auth-shell";
 import { buttonStyles } from "@/lib/ui";
+import { useRouter } from "next/navigation";
 
 export default function SignUpPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [confirmError, setConfirmError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -57,14 +59,15 @@ export default function SignUpPage() {
         password: data.password,
         callbackURL: "/",
       });
-      console.log("After sign up", resData);
+      // console.log("After sign up", resData);
 
       if (error) {
         toast.error(error.message || "Account could not be created");
         return;
       }
-
       toast.success("Signup successful!");
+
+      router.push("/")
     } catch (error) {
       console.error("Something went wrong:", error);
       toast.error("Something went wrong. Please try again.");

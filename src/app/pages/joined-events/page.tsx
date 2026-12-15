@@ -94,7 +94,7 @@ async function JoinedEventsList() {
               Find an event you care about and join it to see it here.
             </p>
             <Link
-              href="/#recent-events"
+              href="/pages/upcomming-events"
               className={cn(buttonStyles("primary"), "mt-6 w-full max-w-xs")}
             >
               Explore upcoming events

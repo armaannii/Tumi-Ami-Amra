@@ -12,8 +12,13 @@ const db = client.db("TumiAmiAmra");
 export const auth = betterAuth({
     emailAndPassword: {
         enabled: true,
+        minPasswordLength: 6,
     },
-    
+    account: {
+		accountLinking: {
+			trustedProviders: ["github", "google"], 
+		},
+	},
     socialProviders: {
         google: {
             clientId: process.env.GOOGLE_CLIENT_ID as string,
